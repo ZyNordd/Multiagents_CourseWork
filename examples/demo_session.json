@@ -1,0 +1,59 @@
+{
+  "source": "def find_setting(settings, name):\n    return settings.get(name)",
+  "context": "settings - словарь со строковыми ключами. name - строка.",
+  "mode": "demo",
+  "model": "",
+  "state": "done",
+  "question": "",
+  "result": "def find_setting(settings: dict[str, str], name: str) -> str | None:\n    \"\"\"Возвращает настройку по имени.\n\n    Args:\n        settings: Словарь настроек со строковыми ключами. Строки хранятся как значения.\n        name: Имя настройки.\n\n    Returns:\n        Значение настройки или None, если ключ отсутствует.\n    \"\"\"\n    return settings.get(name)",
+  "answers": [
+    {
+      "question": "Какого типа значения хранятся в settings?",
+      "answer": "Строки"
+    }
+  ],
+  "events": [
+    {
+      "sender": "Пользователь",
+      "recipient": "Автор",
+      "message": "Передал функцию и исходные сведения.",
+      "source": "def find_setting(settings, name):\n    return settings.get(name)",
+      "context": "settings - словарь со строковыми ключами. name - строка."
+    },
+    {
+      "sender": "Автор",
+      "recipient": "Пользователь",
+      "message": "Какого типа значения хранятся в settings?",
+      "model": "Демонстрационные правила"
+    },
+    {
+      "sender": "Пользователь",
+      "recipient": "Автор",
+      "message": "Строки"
+    },
+    {
+      "sender": "Автор",
+      "recipient": "Проверяющий",
+      "message": "Передаю типизированную функцию на проверку.",
+      "model": "Демонстрационные правила",
+      "code": "def find_setting(settings: dict[str, str], name: str) -> str | None:\n    \"\"\"Возвращает настройку по имени.\n\n    Args:\n        settings: Словарь настроек со строковыми ключами. Строки хранятся как значения.\n        name: Имя настройки.\n\n    Returns:\n        Значение настройки или None, если ключ отсутствует.\n    \"\"\"\n    return settings.get(name)"
+    },
+    {
+      "sender": "Проверяющий",
+      "recipient": "inspect_code",
+      "message": "Сравниваю исходник с черновиком.",
+      "checks": {
+        "одна функция": true,
+        "аннотации параметров и результата": true,
+        "docstring с разделами": true,
+        "в документации используются только обычные дефисы": true,
+        "сохранены тело и сигнатура без аннотаций": true
+      }
+    },
+    {
+      "sender": "Проверяющий",
+      "recipient": "Пользователь",
+      "message": "Проверки пройдены. Возвращаю функцию."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "source": "def category_totals(expenses, minimum=0):\n    totals = {}\n    for category, amount in expenses:\n        totals[category] = totals.get(category, 0) + amount\n\n    selected = [(category, total) for category, total in totals.items()\n                if total >= minimum]\n    return sorted(selected, key=lambda item: (-item[1], item[0]))",
+  "context": "expenses содержит пары из названия категории (str) и суммы в копейках (int). Возвраты задаются отрицательной суммой. minimum задаётся в целых копейках.",
+  "mode": "live",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "state": "done",
+  "question": "",
+  "result": "def category_totals(expenses: list[tuple[str, int]], minimum: int = 0) -> list[tuple[str, int]]:\n    \"\"\"Считает итоговые суммы по категориям и возвращает отфильтрованный отсортированный список.\n\n    Args:\n        expenses: пары из названия категории (str) и суммы в копейках (int).\n            Возвраты задаются отрицательной суммой.\n        minimum: порог в целых копейках. В результат попадают только категории,\n            у которых итоговая сумма больше или равна этому значению.\n\n    Returns:\n        список пар (категория, итоговая сумма), отсортированный по убыванию суммы,\n        а при равенстве сумм - по имени категории по возрастанию.\n\n    Граничные случаи:\n        - пустой expenses возвращает пустой список;\n        - если все итоговые суммы меньше minimum, возвращается пустой список;\n        - отрицательные суммы (возвраты) уменьшают итог по категории.\n\n    Исключения:\n        явно не генерируются.\n\n    Побочные эффекты:\n        отсутствуют.\n    \"\"\"\n    totals = {}\n    for category, amount in expenses:\n        totals[category] = totals.get(category, 0) + amount\n\n    selected = [(category, total) for category, total in totals.items()\n                if total >= minimum]\n    return sorted(selected, key=lambda item: (-item[1], item[0]))",
+  "answers": [],
+  "events": [
+    {
+      "sender": "Пользователь",
+      "recipient": "Автор",
+      "message": "Передал функцию и исходные сведения.",
+      "source": "def category_totals(expenses, minimum=0):\n    totals = {}\n    for category, amount in expenses:\n        totals[category] = totals.get(category, 0) + amount\n\n    selected = [(category, total) for category, total in totals.items()\n                if total >= minimum]\n    return sorted(selected, key=lambda item: (-item[1], item[0]))",
+      "context": "expenses содержит пары из названия категории (str) и суммы в копейках (int). Возвраты задаются отрицательной суммой. minimum задаётся в целых копейках."
+    },
+    {
+      "sender": "Автор",
+      "recipient": "Проверяющий",
+      "message": "Передаю типизированную функцию на проверку.",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "code": "def category_totals(expenses: list[tuple[str, int]], minimum: int = 0) -> list[tuple[str, int]]:\n    \"\"\"Считает итоговые суммы по категориям и возвращает отфильтрованный отсортированный список.\n\n    Args:\n        expenses: пары из названия категории (str) и суммы в копейках (int).\n            Возвраты задаются отрицательной суммой.\n        minimum: порог в целых копейках. В результат попадают только категории,\n            у которых итоговая сумма больше или равна этому значению.\n\n    Returns:\n        список пар (категория, итоговая сумма), отсортированный по убыванию суммы,\n        а при равенстве сумм - по имени категории по возрастанию.\n\n    Граничные случаи:\n        - пустой expenses возвращает пустой список;\n        - если все итоговые суммы меньше minimum, возвращается пустой список;\n        - отрицательные суммы (возвраты) уменьшают итог по категории.\n\n    Исключения:\n        явно не генерируются.\n\n    Побочные эффекты:\n        отсутствуют.\n    \"\"\"\n    totals = {}\n    for category, amount in expenses:\n        totals[category] = totals.get(category, 0) + amount\n\n    selected = [(category, total) for category, total in totals.items()\n                if total >= minimum]\n    return sorted(selected, key=lambda item: (-item[1], item[0]))"
+    },
+    {
+      "sender": "Проверяющий",
+      "recipient": "inspect_code",
+      "message": "Сравниваю исходник с черновиком.",
+      "checks": {
+        "одна функция": true,
+        "аннотации параметров и результата": true,
+        "docstring с разделами": true,
+        "в документации используются только обычные дефисы": true,
+        "сохранены тело и сигнатура без аннотаций": true
+      }
+    },
+    {
+      "sender": "Проверяющий",
+      "recipient": "Пользователь",
+      "message": "Проверки пройдены. Возвращаю функцию."
+    }
+  ]
+}

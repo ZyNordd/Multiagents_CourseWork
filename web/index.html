@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сигнатура · Типизация Python</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><span class="mark" aria-hidden="true">ƒ</span>Сигнатура</div>
+  <button id="reset" type="button" class="quiet" hidden>Начать новый разбор</button>
+  <span class="local"><i></i>Локальная сессия</span></div></header>
+<main class="wrap">
+  <div class="intro"><h1>Типизация функций</h1><p>Аннотации типов и Google-style docstring для Python-кода.</p></div>
+  <div class="layout"><div class="work">
+    <section class="panel input-panel"><div class="panel-head"><h2>Исходная функция</h2><span class="format">.py</span></div>
+      <form id="input-form"><fieldset id="inputs" disabled>
+        <div class="modes" aria-label="Режим работы">
+          <label><input type="radio" name="mode" value="demo" checked><span>Автономный пример</span></label>
+          <label><input type="radio" name="mode" value="live"><span>OpenRouter</span></label>
+        </div>
+        <p id="mode-note" class="note"></p>
+        <div id="settings" hidden><label for="model">Модель OpenRouter</label><input id="model" type="text" maxlength="180">
+          <div class="key-label"><label for="key">API-ключ</label>
+            <button type="button" id="key-help" aria-label="Как используется API-ключ" aria-describedby="key-tip">?</button>
+            <span id="key-tip" role="tooltip" hidden>Введённый ключ остаётся в памяти вкладки для следующих разборов. Чтобы удалить его, нажмите «Забыть ключ», обновите или закройте страницу. В автономном режиме ключ не отправляется.</span>
+            <button type="button" class="quiet" id="forget-key" disabled>Забыть ключ</button>
+          </div>
+          <input id="key" type="password" autocomplete="off" spellcheck="false" maxlength="1024"><p id="key-note" class="note" hidden>Используется ключ из переменной окружения, если поле пустое.</p>
+        </div>
+        <div class="editor"><div class="editor-bar"><span class="dot"></span>Python 3.11</div><textarea aria-label="Исходный Python-код" id="source" rows="6" maxlength="14000" spellcheck="false" required></textarea></div>
+        <label for="context">Что известно о функции</label><textarea rows="2" id="context" maxlength="4000"></textarea>
+        <div class="actions"><button type="submit" class="primary" id="run">Разобрать функцию <span aria-hidden="true">→</span></button></div>
+      </fieldset></form>
+    </section>
+    <section id="continuation" class="panel" hidden><div class="panel-head"><h2>Уточнение автора</h2></div>
+      <form id="reply-form"><p id="question"></p><label for="reply">Ответ на уточнение</label><input id="reply" maxlength="4000" required>
+      <div id="suggestions" class="suggestions" hidden></div>
+      <div class="actions"><button type="submit" class="primary">Продолжить <span aria-hidden="true">→</span></button></div></form>
+    </section>
+    <section id="result" class="panel" hidden><div class="panel-head"><h2>Готовая функция</h2><button id="copy" class="quiet">Скопировать</button></div><pre id="code-out" tabindex="0"></pre></section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </div>
+  <aside class="panel journal"><div class="panel-head"><h2>Журнал агентов</h2><span id="event-count" class="counter">0</span></div>
+    <div id="empty"><div class="track" aria-hidden="true"><b>А</b><span>⇄</span><b>П</b></div><p>Здесь появятся сообщения автора, решения проверяющего и результаты проверки кода.</p></div>
+    <ol id="events"></ol><button id="download" class="quiet" hidden>Сохранить журнал JSON ↓</button>
+  </aside></div>
+</main></body></html>
